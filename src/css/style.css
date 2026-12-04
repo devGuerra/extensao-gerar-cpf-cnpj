@@ -15,6 +15,14 @@ input:hover {
   cursor: pointer;
 }
 
+/* O fundo precisa estar no html/body, nao so no #root: ele se propaga
+   para a tela toda e evita a faixa branca quando o popup fica mais alto
+   que o conteudo. */
+html,
+body {
+  background-color: #1659bf;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   display: flex;
@@ -23,10 +31,11 @@ body {
   text-align: center;
 }
 
+/* Sem altura fixa: o popup passa a ter exatamente a altura do conteudo.
+   O overflow continua necessario porque .slide-next tem 500px de largura. */
 #root {
   background-color: #1659bf;
   color: #fff;
-  height: 275px;
   width: 250px;
   overflow: hidden;
 }
@@ -241,24 +250,4 @@ body .copied span {
   border-radius: 5px;
   font-size: 10px;
   padding: 4px 2px;
-}
-
-body .footer {
-  font-size: 12px;
-  text-decoration: none;
-  color: #fff;
-}
-body .footer a {
-  color: #fff;
-}
-
-body .footer .icon {
-  width: 12px;
-}
-
-body .footer .buyme a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
 }
