@@ -91,13 +91,7 @@ export default class Cpf extends Component {
               checked={this.state.alfanumerico}
               onChange={this.usarAlfanumerico}
             />
-            <span>
-              CNPJ alfanumérico
-              <br />
-              <span className="gb-small gb-muted">
-                Formato em vigor desde 31/07/2026
-              </span>
-            </span>
+            <span>CNPJ alfanumérico</span>
           </label>
         </div>
 
