@@ -76,3 +76,46 @@ WARNING
 
 The numbers are algorithmically generated and exist to test forms and systems. The card details do not work for purchases. Use of the information is the user's responsibility.
 ```
+
+---
+
+## Justificativas de permissão (aba Privacidade)
+
+Cinco campos obrigatórios, todos vazios em 04/12/2026 — é o que trava o botão
+"Enviar para análise". Em inglês de propósito: quem lê é a equipe de análise.
+
+### contextMenus
+
+```
+The extension adds a context menu so the user can generate a test CPF, CNPJ or credit card number directly from the field being tested. This menu is the extension's main interface: without it, every value would have to be produced in the popup and then copied and pasted by hand.
+```
+
+### activeTab
+
+```
+When the user clicks an item in the extension's context menu, the extension writes the generated value into the field that was right-clicked, or copies it to the clipboard. activeTab grants access to that single tab and only at that moment, which is precisely why the extension requests no host permissions and cannot read any site the user has not acted on.
+```
+
+### scripting
+
+```
+The generated value is written into the focused field by a function injected with chrome.scripting.executeScript into the tab where the user opened the context menu. The injected function also dispatches the input and change events that React and Vue forms require in order to register the new value. Nothing is injected without that explicit click on a menu item.
+```
+
+### storage
+
+```
+chrome.storage.local holds the user's own preferences: whether to apply punctuation to the document, whether to use the alphanumeric CNPJ format, the selected card brand and the colour theme. The service worker that builds the context menu reads these so that the menu produces values in the same format as the popup. No personal data and no browsing data is stored.
+```
+
+### clipboardWrite
+
+```
+When the user opens the context menu outside an editable field there is nothing to fill in, so the menu copies the generated value to the clipboard instead. Only the value the user has just asked for is written. The extension never reads the clipboard.
+```
+
+## Único propósito (já preenchido, 94/1.000)
+
+```
+Facilitar geração de dados aleatórios para testes de integração em desenvolvimento de software
+```
