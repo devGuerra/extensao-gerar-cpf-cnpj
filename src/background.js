@@ -120,6 +120,31 @@ function preencherCampo(valor) {
   alvo.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
+const MS_AVISO = 2000;
+
+// Em pagina restrita (chrome://, Web Store, visualizador de PDF) o Chrome
+// bloqueia a injecao. Sem sinal nenhum o clique parece apenas nao
+// funcionar, entao o icone da extensao pisca um aviso. O badge e por aba,
+// para nao vazar para as outras.
+async function avisarFalha(tabId) {
+  try {
+    await chrome.action.setBadgeBackgroundColor({ color: '#c0392b' });
+    await chrome.action.setBadgeText({ tabId, text: '!' });
+    await chrome.action.setTitle({
+      tabId,
+      title: 'Não é possível preencher campos nesta página',
+    });
+
+    setTimeout(() => {
+      // Titulo vazio devolve o do manifest.
+      chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {});
+      chrome.action.setTitle({ tabId, title: '' }).catch(() => {});
+    }, MS_AVISO);
+  } catch (erro) {
+    // A aba pode ter sido fechada entre o clique e o aviso.
+  }
+}
+
 chrome.runtime.onInstalled.addListener(criarMenus);
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
@@ -140,7 +165,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       args: [valor],
     });
   } catch (erro) {
-    // Paginas restritas (chrome://, Web Store) nao aceitam injecao.
-    // Nao ha o que fazer alem de nao quebrar.
+    await avisarFalha(tab.id);
   }
 });
