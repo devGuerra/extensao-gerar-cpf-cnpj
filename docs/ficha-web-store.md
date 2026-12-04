@@ -114,6 +114,18 @@ chrome.storage.local holds the user's own preferences: whether to apply punctuat
 When the user opens the context menu outside an editable field there is nothing to fill in, so the menu copies the generated value to the clipboard instead. Only the value the user has just asked for is written. The extension never reads the clipboard.
 ```
 
+## Imagens (aba Ficha da loja)
+
+Em `docs/loja/`, nos tamanhos exatos que a loja pede e sem canal alfa. As telas
+do popup são capturas do build 1.8.0. A fonte de cada imagem está no canvas
+do Claude Design do projeto.
+
+| Campo no Painel | Arquivo |
+|---|---|
+| Capturas de tela (1280 × 800), nesta ordem | `captura-1-um-clique.png`, `captura-2-cnpj-alfanumerico.png`, `captura-3-cartao.png`, `captura-4-botao-direito.png`, `captura-5-claro-escuro.png` |
+| Bloco promocional pequeno (440 × 280) | `bloco-pequeno-440x280.png` |
+| Bloco de divulgação (1400 × 560) | `bloco-divulgacao-1400x560.png` |
+
 ## Único propósito (já preenchido, 94/1.000)
 
 ```
