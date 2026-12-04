@@ -1,13 +1,13 @@
 {
-  "short_name": "Gerador de CPF, CNPJ e Cartão",
-  "name": "Gerador de CPF, CNPJ e Cartão",
-  "description": "Use para gerar CPF, CNPJ e cartão de crédito de forma fácil e rápida. O uso das informações é de responsabilidade do usuário.",
+  "short_name": "Gerador CPF",
+  "name": "Gerador de CPF, CNPJ e Cartão de Crédito",
+  "description": "Gere CPF, CNPJ (inclusive o alfanumérico) e cartão de crédito para teste. Preencha o campo pelo botão direito, sem abrir nada.",
   "manifest_version": 3,
   "icons": {
     "128": "favicon.png"
   },
   "action": {
-    "default_title": "Gerador de CPF, CNPJ e Cartão",
+    "default_title": "Gerador de CPF, CNPJ e Cartão de Crédito",
     "default_popup": "index.html"
   },
   "background": {
