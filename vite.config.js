@@ -17,5 +17,20 @@ export default defineConfig({
     // O polyfill de modulepreload do Vite injeta um <script> inline,
     // que a CSP padrao do Manifest V3 bloqueia.
     modulePreload: { polyfill: false },
+
+    rollupOptions: {
+      input: {
+        index: 'index.html',
+        background: 'src/background.js',
+      },
+      output: {
+        // O manifest aponta para background.js, entao essa entrada nao
+        // pode levar hash no nome. As demais seguem com hash.
+        entryFileNames: (chunk) =>
+          chunk.name === 'background'
+            ? 'background.js'
+            : 'assets/[name]-[hash].js',
+      },
+    },
   },
 });

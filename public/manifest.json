@@ -10,6 +10,10 @@
     "default_title": "Gerador de CPF, CPNJ e Cartão",
     "default_popup": "index.html"
   },
-  "permissions": [],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
   "version": "1.6.1"
 }
