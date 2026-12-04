@@ -103,6 +103,7 @@ pega o código novo assim.
 
 ```
 public/manifest.json      manifesto MV3: nome, permissões e versão
+public/icons/             ícone em 16, 32, 48 e 128 px (fonte em docs/loja/icone*.svg)
 src/index.jsx             entrada do popup; aplica o tema antes de renderizar
 src/components/           telas do popup (App, Cpf, Card) e peças (Valor, Aviso)
 src/background.js         service worker: menu de contexto, preencher e copiar

@@ -8,3 +8,6 @@ build/
 
 # capturas de tela das verificacoes com o Playwright
 .playwright-mcp/
+
+# arquivos do Finder no macOS
+.DS_Store

@@ -126,6 +126,8 @@ do Claude Design do projeto.
 | Bloco promocional pequeno (440 × 280) | `bloco-pequeno-440x280.png` |
 | Bloco de divulgação (1400 × 560) | `bloco-divulgacao-1400x560.png` |
 
+O ícone da loja não se envia no Painel: sai do pacote, em `public/icons/icon-128.png`. O desenho fonte está em `icone.svg` (128) e `icone-16.svg`, uma versão redesenhada no grid de 16 px para a barra do Chrome e o menu do botão direito.
+
 ## Único propósito (já preenchido, 94/1.000)
 
 ```
