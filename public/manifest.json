@@ -1,7 +1,7 @@
 {
   "short_name": "Gerador de CPF, CNPJ e Cartão",
   "name": "Gerador de CPF, CNPJ e Cartão",
-  "description": "Use para gerar CPF, CNPJ e Cartão de Credito de forma fácil e rápida. O uso das informações são de responsabilidade do usuário.",
+  "description": "Use para gerar CPF, CNPJ e cartão de crédito de forma fácil e rápida. O uso das informações é de responsabilidade do usuário.",
   "manifest_version": 3,
   "icons": {
     "128": "favicon.png"
