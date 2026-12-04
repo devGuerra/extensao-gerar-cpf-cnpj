@@ -4,14 +4,37 @@ import createCard from './Helpers/createCard';
 const MENU_RAIZ = 'gerador-raiz';
 const BANDEIRAS = ['visa', 'master', 'amex', 'discover'];
 
+const PREENCHER = 'preencher';
+const COPIAR = 'copiar';
+
+// Dentro de um campo editavel o menu preenche. Fora dele nao ha o que
+// preencher, entao o mesmo menu copia para a area de transferencia.
+//
+// 'selection' ficou de fora de proposito. A lista de contextos casa por
+// "qualquer um", e um texto selecionado dentro de um input chega com
+// editable e selectionText preenchidos ao mesmo tempo: incluir os dois
+// arriscaria mostrar os dois grupos no mesmo menu.
+const CONTEXTOS = {
+  [PREENCHER]: ['editable'],
+  [COPIAR]: ['page', 'link', 'image', 'video', 'audio'],
+};
+
 const ITENS = [
-  { id: 'cpf', title: 'Preencher CPF' },
-  { id: 'cnpj', title: 'Preencher CNPJ' },
-  { id: 'cnpj-alfanumerico', title: 'Preencher CNPJ alfanumérico' },
+  { id: 'cpf', preencher: 'Preencher CPF', copiar: 'Copiar CPF' },
+  { id: 'cnpj', preencher: 'Preencher CNPJ', copiar: 'Copiar CNPJ' },
+  {
+    id: 'cnpj-alfanumerico',
+    preencher: 'Preencher CNPJ alfanumérico',
+    copiar: 'Copiar CNPJ alfanumérico',
+  },
   { id: 'separador', type: 'separator' },
-  { id: 'cartao-numero', title: 'Número do cartão' },
-  { id: 'cartao-validade', title: 'Validade' },
-  { id: 'cartao-cvv', title: 'CVV' },
+  {
+    id: 'cartao-numero',
+    preencher: 'Número do cartão',
+    copiar: 'Copiar número do cartão',
+  },
+  { id: 'cartao-validade', preencher: 'Validade', copiar: 'Copiar validade' },
+  { id: 'cartao-cvv', preencher: 'CVV', copiar: 'Copiar CVV' },
 ];
 
 function criarMenus() {
@@ -21,16 +44,20 @@ function criarMenus() {
     chrome.contextMenus.create({
       id: MENU_RAIZ,
       title: 'Gerador de CPF, CNPJ e Cartão',
-      contexts: ['editable'],
+      contexts: [...CONTEXTOS[PREENCHER], ...CONTEXTOS[COPIAR]],
     });
 
-    ITENS.forEach((item) => {
-      chrome.contextMenus.create({
-        id: item.id,
-        parentId: MENU_RAIZ,
-        title: item.title,
-        type: item.type || 'normal',
-        contexts: ['editable'],
+    // Os dois grupos sao criados sempre; quem decide qual aparece e o
+    // contexto de cada item, nao o worker.
+    [PREENCHER, COPIAR].forEach((acao) => {
+      ITENS.forEach((item) => {
+        chrome.contextMenus.create({
+          id: `${acao}:${item.id}`,
+          parentId: MENU_RAIZ,
+          title: item[acao],
+          type: item.type || 'normal',
+          contexts: CONTEXTOS[acao],
+        });
       });
     });
   });
@@ -120,20 +147,81 @@ function preencherCampo(valor) {
   alvo.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-const MS_AVISO = 2000;
-
-// Em pagina restrita (chrome://, Web Store, visualizador de PDF) o Chrome
-// bloqueia a injecao. Sem sinal nenhum o clique parece apenas nao
-// funcionar, entao o icone da extensao pisca um aviso. O badge e por aba,
-// para nao vazar para as outras.
-async function avisarFalha(tabId) {
+// Roda dentro da pagina. Copiar e invisivel, entao devolve true ou false
+// para o worker saber se deve avisar no icone.
+async function copiarValor(valor) {
   try {
-    await chrome.action.setBadgeBackgroundColor({ color: '#c0392b' });
-    await chrome.action.setBadgeText({ tabId, text: '!' });
-    await chrome.action.setTitle({
-      tabId,
-      title: 'Não é possível preencher campos nesta página',
-    });
+    await navigator.clipboard.writeText(valor);
+    return true;
+  } catch (erro) {
+    // Pagina sem foco, ou Clipboard API barrada pela politica de
+    // permissoes do site: cai no caminho antigo.
+  }
+
+  if (!document.body) {
+    return false;
+  }
+
+  // O execCommand copia o que estiver selecionado, entao e preciso
+  // selecionar um campo so para isso. A selecao e o foco que o usuario
+  // tinha voltam no fim.
+  const selecao = document.getSelection();
+  const intervalos = [];
+
+  if (selecao) {
+    for (let i = 0; i < selecao.rangeCount; i++) {
+      intervalos.push(selecao.getRangeAt(i));
+    }
+  }
+
+  const focoAnterior = document.activeElement;
+  const area = document.createElement('textarea');
+
+  area.value = valor;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+  document.body.appendChild(area);
+  area.select();
+
+  let copiou = false;
+
+  try {
+    copiou = document.execCommand('copy');
+  } catch (erro) {
+    copiou = false;
+  }
+
+  area.remove();
+
+  // O foco volta antes da selecao, e nao depois: focar um elemento move a
+  // selecao do documento para dentro dele e desfaria o que acabou de ser
+  // restaurado.
+  if (focoAnterior && typeof focoAnterior.focus === 'function') {
+    focoAnterior.focus();
+  }
+
+  if (selecao) {
+    selecao.removeAllRanges();
+    intervalos.forEach((intervalo) => selecao.addRange(intervalo));
+  }
+
+  return copiou;
+}
+
+const MS_AVISO = 2000;
+const VERMELHO = '#c0392b';
+const VERDE = '#0f6e52';
+
+// O icone da extensao e o unico lugar onde o menu de contexto pode falar
+// com o usuario. Serve para dois casos: a pagina restrita (chrome://,
+// Web Store, visualizador de PDF), onde o Chrome bloqueia a injecao e sem
+// sinal nenhum o clique parece apenas nao funcionar, e a copia, que nao
+// muda nada na tela. O badge e por aba, para nao vazar para as outras.
+async function avisar(tabId, texto, cor, titulo) {
+  try {
+    await chrome.action.setBadgeBackgroundColor({ color: cor });
+    await chrome.action.setBadgeText({ tabId, text: texto });
+    await chrome.action.setTitle({ tabId, title: titulo });
 
     setTimeout(() => {
       // Titulo vazio devolve o do manifest.
@@ -152,19 +240,38 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     return;
   }
 
-  const valor = await gerar(info.menuItemId);
+  const separador = String(info.menuItemId).indexOf(':');
+
+  if (separador < 0) {
+    return;
+  }
+
+  const acao = String(info.menuItemId).slice(0, separador);
+  const itemId = String(info.menuItemId).slice(separador + 1);
+  const copiar = acao === COPIAR;
+  const valor = await gerar(itemId);
 
   if (valor == null) {
     return;
   }
 
+  const falha = copiar
+    ? 'Não foi possível copiar nesta página'
+    : 'Não é possível preencher campos nesta página';
+
   try {
-    await chrome.scripting.executeScript({
+    const [resultado] = await chrome.scripting.executeScript({
       target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
-      func: preencherCampo,
+      func: copiar ? copiarValor : preencherCampo,
       args: [valor],
     });
+
+    if (copiar) {
+      await (resultado && resultado.result
+        ? avisar(tab.id, '✓', VERDE, 'Copiado')
+        : avisar(tab.id, '!', VERMELHO, falha));
+    }
   } catch (erro) {
-    await avisarFalha(tab.id);
+    await avisar(tab.id, '!', VERMELHO, falha);
   }
 });

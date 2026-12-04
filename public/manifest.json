@@ -14,6 +14,12 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
   "version": "1.7.0"
 }
