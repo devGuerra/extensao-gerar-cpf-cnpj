@@ -58,14 +58,16 @@ body {
   line-height: 26px;
 }
 
-.popup__github {
+/* Botoes de icone do cabecalho: tema e GitHub. */
+.popup__icone {
   min-height: 36px;
   width: 36px;
   padding: 0;
+  flex: none;
   color: var(--ink-muted);
 }
 
-.popup__github svg {
+.popup__icone svg {
   width: 19px;
   height: 19px;
 }

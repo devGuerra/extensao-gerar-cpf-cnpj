@@ -30,6 +30,14 @@ export default class Card extends Component {
     this.aviso = null;
   }
 
+  // So na primeira abertura, quando ainda nao ha nada gravado: nas outras
+  // o cartao volta com os valores da ultima vez.
+  componentDidMount() {
+    if (!this.state.number) {
+      this.gerar();
+    }
+  }
+
   componentWillUnmount() {
     clearTimeout(this.aviso);
   }

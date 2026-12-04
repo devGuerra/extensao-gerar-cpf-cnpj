@@ -53,30 +53,32 @@
     0 4px 16px rgba(16, 22, 43, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #0d1120;
-    --surface-raised: #161b2d;
-    --surface-sunken: #090c17;
-    --line: #2a3150;
-    --line-strong: #6e7899;
-    --ink: #eef1f8;
-    --ink-muted: #a6aec5;
-    --brand: #8197ff;
-    --brand-strong: #a9b8ff;
-    --on-brand: #0a1030;
-    --brand-soft: #1c2452;
-    --on-brand-soft: #c9d3ff;
-    --ok: #55d6a6;
-    --ok-soft: #0e2c24;
-    --warn: #f4bd55;
-    --warn-soft: #33270b;
-    --down: #ff8f95;
-    --down-soft: #3b1519;
-    --banned: #e8eaf1;
-    --on-banned: #14161f;
-    --focus: #ffc21a;
+/* O tema e escolhido no popup, nao pelo sistema operacional: o padrao e
+   claro e o botao do cabecalho grava a preferencia. O atributo e posto no
+   <html> antes do React renderizar, para o popup nao abrir claro e piscar
+   para escuro. */
+[data-tema='escuro'] {
+  --surface: #0d1120;
+  --surface-raised: #161b2d;
+  --surface-sunken: #090c17;
+  --line: #2a3150;
+  --line-strong: #6e7899;
+  --ink: #eef1f8;
+  --ink-muted: #a6aec5;
+  --brand: #8197ff;
+  --brand-strong: #a9b8ff;
+  --on-brand: #0a1030;
+  --brand-soft: #1c2452;
+  --on-brand-soft: #c9d3ff;
+  --ok: #55d6a6;
+  --ok-soft: #0e2c24;
+  --warn: #f4bd55;
+  --warn-soft: #33270b;
+  --down: #ff8f95;
+  --down-soft: #3b1519;
+  --banned: #e8eaf1;
+  --on-banned: #14161f;
+  --focus: #ffc21a;
 
-    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
 }

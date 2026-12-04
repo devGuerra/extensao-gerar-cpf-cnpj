@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import Cpf from './Cpf/index';
 import Card from './Card/index';
 import storage from '../Helpers/storage';
+import tema, { ESCURO } from '../Helpers/tema';
 import '../css/style.css';
 
 const REPOSITORIO = 'https://github.com/devGuerra/extensao-gerar-cpf-cnpj';
@@ -10,7 +11,10 @@ export default class App extends Component {
   constructor(props) {
     super(props);
 
-    this.state = { aba: storage.get('hash') === 'card' ? 'card' : 'cpf' };
+    this.state = {
+      aba: storage.get('hash') === 'card' ? 'card' : 'cpf',
+      tema: tema.atual(),
+    };
   }
 
   trocarAba = (aba) => {
@@ -22,15 +26,57 @@ export default class App extends Component {
     storage.set('hash', aba);
   };
 
+  trocarTema = () => {
+    const proximo = tema.oposto(this.state.tema);
+
+    tema.gravar(proximo);
+    this.setState({ tema: proximo });
+  };
+
   render() {
     const { aba } = this.state;
+    const escuro = this.state.tema === ESCURO;
 
     return (
       <div className="gb popup">
         <div className="popup__topo">
           <h1 className="gb-h2 popup__nome">Gerador</h1>
+          <button
+            type="button"
+            id="btn-tema"
+            className="gb-btn gb-btn--ghost gb-btn--sm popup__icone"
+            onClick={this.trocarTema}
+            aria-label={escuro ? 'Usar o tema claro' : 'Usar o tema escuro'}
+            title={escuro ? 'Tema claro' : 'Tema escuro'}
+          >
+            {escuro ? (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
+              </svg>
+            )}
+          </button>
           <a
-            className="gb-btn gb-btn--ghost gb-btn--sm popup__github"
+            className="gb-btn gb-btn--ghost gb-btn--sm popup__icone"
             href={REPOSITORIO}
             target="_blank"
             rel="noopener noreferrer"

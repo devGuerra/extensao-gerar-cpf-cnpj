@@ -18,18 +18,21 @@ export default class Cpf extends Component {
     this.aviso = null;
   }
 
+  // O popup nunca abre vazio: ja entrega um CPF pronto para copiar, que e
+  // o que se quer em quase toda abertura.
+  componentDidMount() {
+    this.gerarCPF();
+  }
+
   componentWillUnmount() {
     clearTimeout(this.aviso);
   }
 
-  gerarCPF = (e) => {
-    e.preventDefault();
+  gerarCPF = () => {
     this.setState({ documento: helper.gerarCPF(this.state.mask), copiado: false });
   };
 
-  gerarCNPJ = (e) => {
-    e.preventDefault();
-
+  gerarCNPJ = () => {
     const cnpj = this.state.alfanumerico
       ? helper.gerarCNPJAlfanumerico(this.state.mask)
       : helper.gerarCNPJ(this.state.mask);

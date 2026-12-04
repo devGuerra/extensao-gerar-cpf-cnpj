@@ -5,3 +5,6 @@ build/
 
 # chave de assinatura da extensao - nunca versionar
 *.pem
+
+# capturas de tela das verificacoes com o Playwright
+.playwright-mcp/
