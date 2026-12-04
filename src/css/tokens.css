@@ -1,0 +1,82 @@
+/* Tokens do design system GrupoBot.
+   Valores copiados de project/tokens.json do sistema, sem aproximar nenhum.
+   https://claude.ai/artifact/W9frnKUChCo7PpEgAZxjN2
+
+   As fontes vêm declaradas com as pilhas do sistema. Os arquivos .woff2
+   ainda NÃO estão empacotados: enquanto não estiverem, o popup cai nas
+   fontes do sistema operacional. Carregar do Google Fonts foi descartado
+   de propósito, porque faria uma ida à rede a cada abertura do popup. */
+
+:root {
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --surface: #f4f6fb;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e9edf6;
+  --line: #d5dbe8;
+  --line-strong: #7a84a3;
+  --ink: #10162b;
+  --ink-muted: #4f5873;
+  --brand: #2443d6;
+  --brand-strong: #1a33ad;
+  --on-brand: #ffffff;
+  --brand-soft: #e3e8ff;
+  --on-brand-soft: #1a33ad;
+  --signal: #ffc21a;
+  --on-signal: #1d1600;
+  --ok: #0f6e52;
+  --ok-soft: #daf2e8;
+  --warn: #7f5200;
+  --warn-soft: #fff0cc;
+  --down: #b3202d;
+  --down-soft: #fde2e4;
+  --banned: #1b1e2c;
+  --on-banned: #ffffff;
+  --focus: #2443d6;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-raised: 0 1px 2px rgba(16, 22, 43, 0.06),
+    0 4px 16px rgba(16, 22, 43, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0d1120;
+    --surface-raised: #161b2d;
+    --surface-sunken: #090c17;
+    --line: #2a3150;
+    --line-strong: #6e7899;
+    --ink: #eef1f8;
+    --ink-muted: #a6aec5;
+    --brand: #8197ff;
+    --brand-strong: #a9b8ff;
+    --on-brand: #0a1030;
+    --brand-soft: #1c2452;
+    --on-brand-soft: #c9d3ff;
+    --ok: #55d6a6;
+    --ok-soft: #0e2c24;
+    --warn: #f4bd55;
+    --warn-soft: #33270b;
+    --down: #ff8f95;
+    --down-soft: #3b1519;
+    --banned: #e8eaf1;
+    --on-banned: #14161f;
+    --focus: #ffc21a;
+
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}

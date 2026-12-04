@@ -1,253 +1,230 @@
 @charset "UTF-8";
 
+@import './tokens.css';
+@import './grupobot.css';
+
+/* Layout do popup. Tudo o que é cor, fonte, espaço e raio vem dos tokens
+   do GrupoBot; aqui ficam só as medidas desta tela. */
+
+:root {
+  --popup-largura: 360px;
+}
+
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  outline: 0;
 }
 
-*:focus {
-  outline: none;
-}
-
-input:hover {
-  cursor: pointer;
-}
-
-/* O fundo precisa estar no html/body, nao so no #root: ele se propaga
-   para a tela toda e evita a faixa branca quando o popup fica mais alto
-   que o conteudo. */
 html,
 body {
-  background-color: #1659bf;
+  background: var(--surface);
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
+  font-family: var(--font-sans);
 }
 
-/* Sem altura fixa: o popup passa a ter exatamente a altura do conteudo.
-   O overflow continua necessario porque .slide-next tem 500px de largura. */
 #root {
-  background-color: #1659bf;
-  color: #fff;
-  width: 250px;
+  width: var(--popup-largura);
+  /* Sem altura fixa: o popup fica com a altura do conteudo. O overflow
+     continua necessario porque .slide-next tem duas telas lado a lado. */
   overflow: hidden;
 }
 
-button {
-  border: none;
-  border-radius: 5px;
-  color: #fff;
-  font-weight: 700;
+/* Sem padding lateral aqui: este e o container da faixa que desliza, e
+   um padding nele encolhe a caixa onde as telas de 360px precisam caber.
+   Quem recua da borda e cada bloco, inclusive cada .tela. */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-4) 0;
 }
 
-button:hover {
-  cursor: pointer;
-}
-
-body .main {
-  height: 250px;
-}
-
-body .menu {
-  width: 100%;
-  height: 40px;
+.popup__topo {
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
 }
 
-body .menu button {
-  width: 110px;
-  height: 30px;
-  font-size: 12px;
-  background-color: #1659bf;
-  border: #fff 1px solid;
+.popup > .gb-seg {
+  margin: 0 var(--space-4);
 }
 
-body .menu button:hover {
-  background-color: #fff;
-  color: #1659bf;
+.popup__nome {
+  flex-grow: 1;
+  font-size: 20px;
+  line-height: 26px;
 }
 
-body .slide-next {
-  display: inline-flex;
+.popup__github {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+  color: var(--ink-muted);
 }
 
-body .cpf {
-  height: 210px;
-  width: 250px;
+.popup__github svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* As duas telas ficam lado a lado e a faixa desliza. */
+.slide-next {
+  display: flex;
+  width: calc(var(--popup-largura) * 2);
+  transition: transform 0.2s linear;
+}
+
+.tela {
+  width: var(--popup-largura);
+  flex: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  border-radius: 5px;
-
-  /* animation-delay: 2s; */
-}
-#cpf {
-  -webkit-transform: translateX(0);
-  transform: translateX(0);
-}
-#slide-cpf {
-  animation: slide-right 0.2s linear forwards;
+  gap: 14px;
+  padding: 0 var(--space-4);
 }
 
-@keyframes slide-right {
-  0% {
-    -webkit-transform: translateX(-250px);
-    transform: translateX(-250px);
-  }
-  100% {
-    -webkit-transform: translateX(0);
-    transform: translateX(0);
-  }
+.slide-next[data-aba='card'] {
+  transform: translateX(calc(var(--popup-largura) * -1));
 }
 
-body .cpf div {
-  margin-top: 5px;
-}
-
-body .cpf button {
-  background-color: #0f4098;
-  height: 32px;
-  width: 56px;
-  margin: 0 5px;
-}
-
-body .cpf button:hover {
-  background-color: #fff;
-  color: #0f4098;
-}
-
-#card {
-  -webkit-transform: translateX(-250px);
-  transform: translateX(-250px);
-}
-#slide-card {
-  animation: slide-left 0.2s linear forwards;
-}
-
-@keyframes slide-left {
-  0% {
-    -webkit-transform: translateX(0);
-    transform: translateX(0);
-  }
-  100% {
-    -webkit-transform: translateX(-250px);
-    transform: translateX(-250px);
-  }
-}
-
-body .card {
-  height: 210px;
-  width: 250px;
+.campo {
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  gap: 6px;
 }
 
-body .card div:first-child {
+.valor {
   display: flex;
-  justify-content: space-evenly;
-  align-content: center;
-}
-
-body .card label {
-  font-size: 12px;
-  margin: 2px 0;
-}
-
-body .card button {
-  width: 48px;
-  height: 32px;
-  background-color: transparent;
-  background-position: center;
-  background-size: 40px;
-  background-repeat: no-repeat;
-  border: 1px solid #ffffff6b;
-  background-color: #fff;
-  opacity: 0.5;
-}
-
-body .card .selected {
-  opacity: 1;
-  border: none;
-  -webkit-box-shadow: 0px 0px 6px 2px #000000;
-  -moz-box-shadow: 0px 0px 6px 2px #000000;
-  box-shadow: 0px 0px 6px 2px #000000;
-}
-
-body .card button:hover {
-  color: #323639;
-  opacity: 1;
-}
-
-.amex {
-  background-image: url(../images/amex.svg);
-}
-
-.visa {
-  background-image: url(../images/visa.svg);
-}
-
-.master {
-  background-image: url(../images/master.svg);
-}
-
-.discover {
-  background-image: url(../images/discover.svg);
-}
-
-body .btn-selector button {
-  height: 32px;
-}
-
-body .mask {
-  font-size: 12px;
-  display: flex;
-  align-content: center;
-  justify-content: center;
-}
-
-body .input-result {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  gap: var(--space-2);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 12px var(--space-4);
+  min-height: 56px;
 }
 
-body .input-result input {
-  border: none;
+.valor__texto {
+  flex-grow: 1;
+  min-width: 0;
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.valor__texto:empty::before {
+  content: '—';
+  color: var(--ink-muted);
+}
+
+.valor--duplo .valor__texto {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.valor__copiar {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+  flex: none;
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+.valor__copiar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.valor--duplo .valor__copiar {
+  min-height: 32px;
+  width: 32px;
+}
+
+.valor--duplo .valor__copiar svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dupla {
+  display: flex;
+  gap: 10px;
+}
+
+.dupla > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Altura reservada para o aviso de copiado, para o popup nao pular
+   quando ele aparece e some. */
+.aviso {
+  min-height: 28px;
+}
+
+.opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcoes .gb-check {
+  font-size: 15px;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.acoes .gb-btn {
+  flex: 1 1 0;
+}
+
+.dica {
   text-align: center;
-  caret-color: transparent;
-  font-weight: 700;
-  height: 28px;
-  border-radius: 5px;
-  width: 90%;
-  background-image: url(../images/copy.svg);
-  background-repeat: no-repeat;
-  background-position: right;
-  background-size: 20px;
+}
+
+/* Bandeiras do cartao */
+.bandeiras {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Fundo branco fixo, nos dois temas: as bandeiras sao logos de terceiros
+   desenhados para fundo claro, e no tema escuro a Discover desaparece
+   sobre a superficie do sistema. */
+.bandeira {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
   cursor: pointer;
 }
 
-body .copied {
-  display: flex;
-  justify-content: center;
+.bandeira img {
+  max-width: 100%;
+  max-height: 22px;
+  display: block;
+  pointer-events: none;
 }
 
-body .copied span {
-  background-color: #33ff00b5;
-  color: #000;
-  border: none;
-  width: 40%;
-  border-radius: 5px;
-  font-size: 10px;
-  padding: 4px 2px;
+.bandeira[aria-pressed='true'] {
+  border: 2px solid var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
