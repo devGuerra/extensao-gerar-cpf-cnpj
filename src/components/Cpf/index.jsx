@@ -1,57 +1,123 @@
 import React, { Component } from 'react';
-import helper from '../../Helpers/createCpf'
+import helper from '../../Helpers/createCpf';
 import storage from '../../Helpers/storage';
-import '../../css/style.css';
-
+import Valor from '../Valor/index';
+import Aviso from '../Aviso/index';
 
 export default class Cpf extends Component {
-
   constructor(props) {
     super(props);
 
     this.state = {
-      document: null,
-      mask: storage.get('mask') === "true",
-      hash: storage.get('hash')
+      documento: '',
+      mask: storage.get('mask') === 'true',
+      alfanumerico: storage.get('cnpjAlfanumerico') === 'true',
+      copiado: false,
+    };
+
+    this.aviso = null;
+  }
+
+  // O popup nunca abre vazio: ja entrega um CPF pronto para copiar, que e
+  // o que se quer em quase toda abertura.
+  componentDidMount() {
+    this.gerarCPF();
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.aviso);
+  }
+
+  gerarCPF = () => {
+    this.setState({ documento: helper.gerarCPF(this.state.mask), copiado: false });
+  };
+
+  gerarCNPJ = () => {
+    const cnpj = this.state.alfanumerico
+      ? helper.gerarCNPJAlfanumerico(this.state.mask)
+      : helper.gerarCNPJ(this.state.mask);
+
+    this.setState({ documento: cnpj, copiado: false });
+  };
+
+  copiar = () => {
+    if (!this.state.documento) {
+      return;
     }
 
-  }
+    navigator.clipboard.writeText(this.state.documento).then(() => {
+      clearTimeout(this.aviso);
+      this.setState({ copiado: true });
+      this.aviso = setTimeout(() => this.setState({ copiado: false }), 1800);
+    });
+  };
 
-  createCPF(e) {
-    e.preventDefault();
-    this.setState({ document: helper.gerarCPF(this.state.mask) });
-  }
-
-  createCNPJ(e) {
-    e.preventDefault();
-    this.setState({ document: helper.gerarCNPJ(this.state.mask) });
-  }
-
-  copy(e) {
-    e.target.select();
-    document.execCommand('copy');
-  }
-
-  useMask(e) {
+  usarMascara = (e) => {
     storage.set('mask', e.target.checked);
     this.setState({ mask: e.target.checked });
-  }
+  };
+
+  usarAlfanumerico = (e) => {
+    storage.set('cnpjAlfanumerico', e.target.checked);
+    this.setState({ alfanumerico: e.target.checked });
+  };
 
   render() {
     return (
-      <div className="cpf" id={this.props.show}>
-        <div className="input-result">
-          <input type="text" name="dataInput" id="dataInput" defaultValue={this.state.document} onClick={(e) => this.copy(e)} title="copiar" />
+      <div className="tela cpf">
+        <Valor
+          id="dataInput"
+          rotulo="Documento"
+          valor={this.state.documento}
+          onCopiar={this.copiar}
+        />
+
+        <Aviso visivel={this.state.copiado} />
+
+        <div className="opcoes">
+          <label className="gb-check">
+            <input
+              id="box-mask"
+              type="checkbox"
+              checked={this.state.mask}
+              onChange={this.usarMascara}
+            />
+            <span>Usar máscara</span>
+          </label>
+          <label className="gb-check">
+            <input
+              id="box-alfanumerico"
+              type="checkbox"
+              checked={this.state.alfanumerico}
+              onChange={this.usarAlfanumerico}
+            />
+            <span>CNPJ alfanumérico</span>
+          </label>
         </div>
-        <div className="mask">
-          <input id="box-mask" type="checkbox" defaultChecked={this.state.mask} onClick={(e) => this.useMask(e)} />
-          <span id="text-mask">Usar máscara</span>
+
+        <div className="acoes">
+          <button
+            type="button"
+            id="btn-cpf"
+            className="gb-btn gb-btn--primary"
+            onClick={this.gerarCPF}
+          >
+            Gerar CPF
+          </button>
+          <button
+            type="button"
+            id="btn-cnpj"
+            className="gb-btn gb-btn--secondary"
+            onClick={this.gerarCNPJ}
+          >
+            Gerar CNPJ
+          </button>
         </div>
-        <div className="btn-selector">
-          <button id="btn-cpf" className="btn-cpf" onClick={(e) => this.createCPF(e)}>CPF</button>
-          <button id="btn-cnpj" className="btn-cnpj" onClick={(e) => this.createCNPJ(e)}>CNPJ</button>
-        </div>
+
+        <p className="gb-small gb-muted dica">
+          Clique com o direito em qualquer campo para preencher sem abrir isto.
+        </p>
       </div>
-    )
+    );
   }
 }

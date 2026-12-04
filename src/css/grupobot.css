@@ -1,0 +1,191 @@
+/* Componentes do design system GrupoBot.
+   Copiado de project/components/bundle.css do sistema, sem alterar nenhuma
+   regra. Só as classes que este popup usa: ficaram de fora logo, cartões,
+   planos, faixa, aviso de conexão, interruptor e código de pareamento.
+   https://claude.ai/artifact/W9frnKUChCo7PpEgAZxjN2
+
+   O @import do Google Fonts que abre o arquivo original foi retirado de
+   propósito: numa extensão ele faria uma ida à rede a cada abertura do
+   popup. As famílias estão em tokens.css. */
+
+.gb,
+.gb * {
+  box-sizing: border-box;
+}
+.gb {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+.gb :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.gb-muted {
+  color: var(--ink-muted);
+}
+.gb-h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.gb-small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.gb-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.gb-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botões */
+.gb-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  font: 600 16px/20px var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.gb-btn--primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.gb-btn--primary:hover {
+  background: var(--brand-strong);
+}
+.gb-btn--secondary {
+  background: var(--surface-raised);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.gb-btn--secondary:hover {
+  background: var(--surface-sunken);
+}
+.gb-btn--ghost {
+  background: transparent;
+  color: var(--brand);
+  padding-inline: 12px;
+}
+.gb-btn--ghost:hover {
+  background: var(--brand-soft);
+}
+.gb-btn--block {
+  width: 100%;
+}
+.gb-btn--sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+}
+.gb-btn[disabled],
+.gb-btn[aria-disabled='true'] {
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+/* Campos */
+.gb-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.gb-check input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 7px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface-raised);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.gb-check input:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.gb-check input:checked::after {
+  content: '';
+  width: 12px;
+  height: 7px;
+  border-left: 2.5px solid var(--on-brand);
+  border-bottom: 2.5px solid var(--on-brand);
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+/* Seletor de ação */
+.gb-seg {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}
+.gb-seg button {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 13px/16px var(--font-sans);
+  padding: 8px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.gb-seg button[aria-pressed='true'] {
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Selos de estado */
+.gb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--radius-pill);
+  font: 600 14px/20px var(--font-sans);
+  white-space: nowrap;
+}
+.gb-status svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.gb-status--ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}

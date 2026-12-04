@@ -117,22 +117,21 @@ class createCard {
     return Math.floor(Math.random() * 900 + 100);
   }
 
+  // Sorteia um vencimento de 1 a 120 meses a frente. Somar meses sobre
+  // um Date resolve a virada de ano sozinho: o calculo anterior fazia a
+  // conta na mao e, em dezembro, produzia mes 13.
   exp() {
-    var year = new Date().getFullYear();
-    var month = new Date().getMonth() + 1;
-    var monthRandomed = Math.floor(Math.random() * 12 + 1);
-    var yearRandomed = Math.floor(Math.random() * 10) + year;
-    if (yearRandomed === year) {
-      var monthsToEnd = 12 - month;
-      monthRandomed = Math.floor(Math.random() * monthsToEnd + 1) + month;
-    }
-    if (yearRandomed === year + 9) {
-      monthRandomed = Math.floor(Math.random() * (month - 1) + 1);
-    }
-    if (monthRandomed < 10) {
-      monthRandomed = '0' + monthRandomed;
-    }
-    return `${monthRandomed}/${yearRandomed}`;
+    var hoje = new Date();
+    var mesesAFrente = Math.floor(Math.random() * 120) + 1;
+    var vencimento = new Date(
+      hoje.getFullYear(),
+      hoje.getMonth() + mesesAFrente,
+      1
+    );
+
+    var mes = String(vencimento.getMonth() + 1).padStart(2, '0');
+
+    return `${mes}/${vencimento.getFullYear()}`;
   }
 }
 
