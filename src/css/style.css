@@ -28,6 +28,7 @@ body {
   color: #fff;
   height: 275px;
   width: 250px;
+  overflow: hidden;
 }
 
 button {
